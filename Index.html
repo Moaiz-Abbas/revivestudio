@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVIVE STUDIO | Train Smarter. Eat Cleaner. Live Stronger.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --lime: #B9FF66;
+            --gray: #2E2E2E;
+            --white: #FFFFFF;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: var(--lime);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--lime);
+            color: var(--black);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(185, 255, 102, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--lime);
+            color: var(--lime);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--lime);
+            color: var(--black);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--gray);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--lime);
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+
+.app-badge {
+  height: 50px;
+  margin: 10px;
+  transition: transform 0.2s ease;
+}
+
+.app-badge:hover {
+  transform: scale(1.05);
+}
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--lime);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center; /* centers text within flex container */
+            padding-top: 10px;   /* pushes links slightly downward */
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--lime);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .typing-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .typing-text::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .sound-wave {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            height: 40px;
+        }
+
+        .sound-wave span {
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: var(--lime);
+            margin: 0 3px;
+            border-radius: 2px;
+            animation: sound-wave 1.2s infinite ease-in-out;
+        }
+
+        .sound-wave span:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.2s; }
+        .sound-wave span:nth-child(4) { animation-delay: 0.3s; }
+        .sound-wave span:nth-child(5) { animation-delay: 0.4s; }
+        .sound-wave span:nth-child(6) { animation-delay: 0.5s; }
+        .sound-wave span:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes sound-wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(2); }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--lime);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--gray);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h2 {
+            color: var(--lime);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background-color: var(--gray);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--lime);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--lime);
+        }
+
+        .program-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .program-description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .program-card:hover .program-description {
+            max-height: 200px;
+        }
+
+        /* Results Section */
+        .results {
+            background-color: var(--gray);
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+        }
+
+        .slide-metrics {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--lime);
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--lime);
+        }
+
+        /* Meal Plans Section */
+        .meal-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 20px 0;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .meal-carousel::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .meal-card {
+            min-width: 300px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .meal-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .meal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .meal-card:hover .meal-image img {
+            transform: scale(1.1);
+        }
+
+        .meal-calories {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--lime);
+            color: var(--black);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .meal-content {
+            padding: 20px;
+        }
+
+        .meal-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .meal-macros {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .macro {
+            text-align: center;
+        }
+
+        .macro-value {
+            font-weight: 600;
+            color: var(--lime);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--gray);
+        }
+
+        .testimonial-carousel {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 30px;
+            background-color: var(--black);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-user h4 {
+            margin-bottom: 5px;
+        }
+
+        .testimonial-user p {
+            margin-bottom: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .testimonial-content::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -30px;
+            font-size: 3rem;
+            color: var(--lime);
+            opacity: 0.5;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(185,255,102,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .cta-banner h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            font-size: 1.1rem;
+            padding: 18px 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(185, 255, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(185, 255, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(185, 255, 102, 0); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--lime);
+            margin-bottom: 20px;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links a:hover {
+            color: var(--lime);
+        }
+
+        .app-download {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .app-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--gray);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .app-btn:hover {
+            background-color: var(--lime);
+            color: var(--black);
+        }
+
+        .brand-partners {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            opacity: 0.7;
+            transition: var(--transition);
+            filter: grayscale(100%);
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: 2;
+            }
+            
+            .about-content {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .cta-banner h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.6rem; }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">REVIVE STUDIO</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#meals">Meal Plans</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#cta" class="btn btn-outline">Start Now</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-young-athlete-running-on-a-running-track-39755-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1><span class="typing-text">Train Smarter. Eat Cleaner. Live Stronger.</span></h1>
+            <p>Fitness and nutrition coaching for busy professionals who want to transform their bodies and minds without sacrificing their careers.</p>
+            <div class="sound-wave">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="#cta" class="btn">Start Your 7-Day Transformation</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about fade-in">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Revive Studio Founder">
+            </div>
+            <div class="about-content">
+                <h2>About Revive Studio</h2>
+                <p>Hi, I'm Alex Carter, founder of Revive Studio. After years of struggling to balance my demanding corporate career with my health goals, I discovered a system that actually works for busy professionals.</p>
+                <p>I created Revive Studio to help people like you achieve the body and energy levels they deserve, without sacrificing their career ambitions. Our approach combines evidence-based training with sustainable nutrition strategies.</p>
+                <p>We don't believe in quick fixes or extreme diets. Instead, we focus on building habits that last a lifetime, helping you look and feel your best while crushing it in your professional life.</p>
+                <a href="#programs" class="btn">Explore Our Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs fade-in">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+<img src="https://plus.unsplash.com/premium_photo-1672862925604-9079f0a492e8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zml0bmVzcyUyMHRyYWluaW5nfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=300" alt="Custom Training" />
+</div>
+                    <h3>Custom Training</h3>
+                    <p>Personalized workout plans designed for your goals, schedule, and fitness level.</p>
+                    <div class="program-description">
+                        <p>Our expert trainers create workouts that fit your busy schedule, whether you prefer gym sessions, home workouts, or outdoor activities.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+  <img src="https://plus.unsplash.com/premium_photo-1726736525038-66c5306e08b0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TnV0cml0aW9uJTIwUGxhbm5pbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=300" alt="Nutrition Planning" />
+</div>
+<h3>Nutrition Planning</h3>
+                    <p>Macro-based meal plans that fuel your body without complicated restrictions.</p>
+                    <div class="program-description">
+                        <p>We create sustainable eating plans that work with your lifestyle, including meal prep strategies and dining out guidance.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+<img src="https://plus.unsplash.com/premium_photo-1739268331796-725c39664454?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cmVzZXQlMjBidXR0b258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=300" alt="Mindset Reset" />
+</div>
+                    <h3>Mindset Reset</h3>
+                    <p>Develop the mental resilience needed to achieve and maintain your transformation.</p>
+                    <div class="program-description">
+                        <p>Learn techniques to overcome self-sabotage, build consistent habits, and develop a positive relationship with food and fitness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results fade-in">
+        <div class="container">
+            <h2 class="section-title">Real Results</h2>
+            <div class="slider-container">
+                <div class="slider" id="resultsSlider">
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Client transformation">
+                        <div class="slide-content">
+                            <h3>Sarah's 8-Week Transformation</h3>
+                            <div class="slide-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">-12kg</div>
+                                    <div class="metric-label">Weight Loss</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+8%</div>
+                                    <div class="metric-label">Muscle Gain</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">15cm</div>
+                                    <div class="metric-label">Waist Reduction</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Client transformation">
+                        <div class="slide-content">
+                            <h3>Mark's 12-Week Journey</h3>
+                            <div class="slide-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">-18kg</div>
+                                    <div class="metric-label">Weight Loss</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+12%</div>
+                                    <div class="metric-label">Muscle Gain</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">22cm</div>
+                                    <div class="metric-label">Waist Reduction</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Client transformation">
+                        <div class="slide-content">
+                            <h3>Jessica's Fitness Transformation</h3>
+                            <div class="slide-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">-9kg</div>
+                                    <div class="metric-label">Weight Loss</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">+15%</div>
+                                    <div class="metric-label">Strength Increase</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-value">18cm</div>
+                                    <div class="metric-label">Waist Reduction</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav" id="resultsNav">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meal Plans Section -->
+    <section id="meals" class="meals fade-in">
+        <div class="container">
+            <h2 class="section-title">Meal Plans Preview</h2>
+            <div class="meal-carousel" id="mealCarousel">
+                <div class="meal-card">
+                    <div class="meal-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthy breakfast bowl">
+                        <div class="meal-calories">420 kcal</div>
+                    </div>
+                    <div class="meal-content">
+                        <h3>Power Breakfast Bowl</h3>
+                        <p>Greek yogurt, berries, nuts, and seeds for sustained energy throughout the morning.</p>
+                        <div class="meal-macros">
+                            <div class="macro">
+                                <div class="macro-value">32g</div>
+                                <div class="macro-label">Protein</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">45g</div>
+                                <div class="macro-label">Carbs</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">18g</div>
+                                <div class="macro-label">Fat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <div class="meal-image">
+                        <img src="https://images.unsplash.com/photo-1722032617357-7b09276b1a8d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8TGVhbiUyMFByb3RlaW4lMjBTYWxhZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Healthy lunch bowl">
+                        <div class="meal-calories">520 kcal</div>
+                    </div>
+                    <div class="meal-content">
+                        <h3>Lean Protein Salad</h3>
+                        <p>Grilled chicken, mixed greens, quinoa, and avocado with a light vinaigrette.</p>
+                        <div class="meal-macros">
+                            <div class="macro">
+                                <div class="macro-value">38g</div>
+                                <div class="macro-label">Protein</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">35g</div>
+                                <div class="macro-label">Carbs</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">22g</div>
+                                <div class="macro-label">Fat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <div class="meal-image">
+                        <img src="https://images.unsplash.com/photo-1656389863625-59de2275fb7e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fFNhbG1vbiUyMCUyNiUyMFZlZ2dpZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=80" alt="Healthy dinner">
+                        <div class="meal-calories">580 kcal</div>
+                    </div>
+                    <div class="meal-content">
+                        <h3>Salmon & Veggies</h3>
+                        <p>Baked salmon with roasted sweet potatoes and steamed broccoli.</p>
+                        <div class="meal-macros">
+                            <div class="macro">
+                                <div class="macro-value">42g</div>
+                                <div class="macro-label">Protein</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">40g</div>
+                                <div class="macro-label">Carbs</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">25g</div>
+                                <div class="macro-label">Fat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="meal-card">
+                    <div class="meal-image">
+                        <img src="https://images.unsplash.com/photo-1593964462368-1955c8596053?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8RGF0ZXMlMkMlMjBudXRzJTJDJTIwYW5kJTIwcHJvdGVpbiUyMHBvd2RlciUyMGZvciUyMGElMjBxdWljayUyMGFuZCUyMGhlYWx0aHklMjBzbmFjay58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=80" alt="Healthy snack">
+                        <div class="meal-calories">240 kcal</div>
+                    </div>
+                    <div class="meal-content">
+                        <h3>Protein Energy Balls</h3>
+                        <p>Dates, nuts, and protein powder for a quick and healthy snack.</p>
+                        <div class="meal-macros">
+                            <div class="macro">
+                                <div class="macro-value">15g</div>
+                                <div class="macro-label">Protein</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">28g</div>
+                                <div class="macro-label">Carbs</div>
+                            </div>
+                            <div class="macro">
+                                <div class="macro-value">12g</div>
+                                <div class="macro-label">Fat</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="btn btn-outline" id="prevMeal">←</button>
+                <button class="btn btn-outline" id="nextMeal">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials fade-in">
+        <div class="container">
+            <h2 class="section-title">Client Testimonials</h2>
+            <div class="testimonial-carousel">
+                <div class="testimonial-slides" id="testimonialSlides">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1555792954-e5de02071902?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTB8fHNhcmFofGVufDB8fDB8fHww&auto=format&fit=crop&w=200&q=80" alt="Sarah Johnson">
+                            </div>
+                            <div class="testimonial-user">
+                                <h4>Sarah Johnson</h4>
+                                <p>Marketing Director • 8 weeks with Revive</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>I've tried every fitness program out there, but Revive Studio is the first one that actually worked with my busy schedule. The combination of personalized workouts and flexible nutrition helped me lose 12kg while still performing at my best at work. The mindset coaching was a game-changer!</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Michael Chen">
+                            </div>
+                            <div class="testimonial-user">
+                                <h4>Michael Chen</h4>
+                                <p>Software Engineer • 12 weeks with Revive</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>As a developer, I spend most of my day sitting. I was gaining weight and losing energy. Revive's approach to incorporating movement throughout the day and their macro-based nutrition plan helped me drop 18kg and regain my energy. I'm now more productive at work and feel better than I have in years.</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Jessica Williams">
+                            </div>
+                            <div class="testimonial-user">
+                                <h4>Jessica Williams</h4>
+                                <p>Lawyer • 10 weeks with Revive</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-content">
+                            <p>The stress of my legal career was taking a toll on my health. Revive's mindset reset program taught me how to manage stress without turning to food. Combined with their efficient workouts, I've lost 9kg, gained muscle definition, and feel more confident than ever. This isn't just a fitness program - it's a lifestyle transformation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="cta" class="cta-banner fade-in">
+        <div class="container">
+            <h2>Join 500+ Professionals Who Transformed With Revive</h2>
+            <p>Stop putting your health on hold. Our proven system helps busy professionals achieve their fitness goals without sacrificing career success.</p>
+            <a href="#" class="btn cta-btn">Start Your 7-Day Transformation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">REVIVE STUDIO</div>
+                    <p>Fitness and nutrition coaching for busy professionals who want to transform their bodies and minds without sacrificing their careers.</p>
+                    <div class="app-download">
+                       <a href="https://apps.apple.com/" target="_blank">
+  <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
+       alt="Download on the App Store" 
+       class="app-badge">
+</a>
+
+<a href="https://play.google.com/" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+       alt="Get it on Google Play" 
+       class="app-badge">
+</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Custom Training</a></li>
+                        <li><a href="#">Nutrition Planning</a></li>
+                        <li><a href="#">Mindset Reset</a></li>
+                        <li><a href="#">Corporate Wellness</a></li>
+                        <li><a href="#">Online Coaching</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Recipes</a></li>
+                        <li><a href="#">Workout Library</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:hello@revivestudio.com">hello@revivestudio.com</a></li>
+                        <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                        <li><a href="#">123 Fitness Street</a></li>
+                        <li><a href="#">New York, NY 10001</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 REVIVE STUDIO. All rights reserved by ElevatePros.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.onscroll = function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+            
+            // Header scroll effect
+            if (window.scrollY > 100) {
+                document.getElementById("header").classList.add("scrolled");
+            } else {
+                document.getElementById("header").classList.remove("scrolled");
+            }
+            
+            // Fade in elements on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Typing Animation
+        const typingText = document.querySelector('.typing-text');
+        const text = "Train Smarter. Eat Cleaner. Live Stronger.";
+        let index = 0;
+        let isDeleting = false;
+        let speed = 100;
+
+        function type() {
+            const currentText = text.substring(0, index);
+            typingText.textContent = currentText;
+            
+            if (!isDeleting && index < text.length) {
+                index++;
+                setTimeout(type, speed);
+            } else if (isDeleting && index > 0) {
+                index--;
+                setTimeout(type, speed / 2);
+            } else {
+                isDeleting = !isDeleting;
+                if (!isDeleting) {
+                    index = 0;
+                }
+                setTimeout(type, 1000);
+            }
+        }
+
+        // Start typing animation after page load
+        window.addEventListener('load', () => {
+            setTimeout(type, 1000);
+        });
+
+        // Results Slider
+        const resultsSlider = document.getElementById('resultsSlider');
+        const resultsDots = document.querySelectorAll('#resultsNav .slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            currentSlide = (n + 3) % 3;
+            resultsSlider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            resultsDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        resultsDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto slide
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+
+        // Meal Carousel
+        const mealCarousel = document.getElementById('mealCarousel');
+        const prevMealBtn = document.getElementById('prevMeal');
+        const nextMealBtn = document.getElementById('nextMeal');
+
+        prevMealBtn.addEventListener('click', () => {
+            mealCarousel.scrollBy({ left: -320, behavior: 'smooth' });
+        });
+
+        nextMealBtn.addEventListener('click', () => {
+            mealCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+        });
+
+        // Testimonial Slider
+        const testimonialSlides = document.getElementById('testimonialSlides');
+        const testimonialDots = document.querySelectorAll('.testimonial-nav .slider-dot');
+        let currentTestimonial = 0;
+
+        function showTestimonial(n) {
+            currentTestimonial = (n + 3) % 3;
+            testimonialSlides.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            
+            testimonialDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentTestimonial);
+            });
+        }
+
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showTestimonial(index));
+        });
+
+        // Auto slide testimonials
+        setInterval(() => {
+            showTestimonial(currentTestimonial + 1);
+        }, 6000);
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
